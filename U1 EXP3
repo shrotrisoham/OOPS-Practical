@@ -2,141 +2,65 @@
 #include <string>
 using namespace std;
 
-// Single Inheritance - Person to Student
-class Person {
-protected:
-    string name;
-    int age;
-    string address;
-
-public:
-    Person() {
-        name = "Unknown";
-        age = 0;
-        address = "Unknown";
-    }
-    
-    Person(string n, int a, string addr) {
-        name = n;
-        age = a;
-        address = addr;
-    }
-    
-    void displayPerson() {
-        cout << "Name: " << name << endl;
-        cout << "Age: " << age << endl;
-        cout << "Address: " << address << endl;
-    }
-};
-
-class Student : public Person {
+class Product {
 private:
-    int rollNumber;
-    float marks;
+    int productId;
+    string productName;
+    float price;
+    int monthlySales[12]; // sales for 12 months
+    int totalQuantity;
+    float totalBill;
 
 public:
-    Student() : Person() {
-        rollNumber = 0;
-        marks = 0;
+    void acceptDetails() {
+        cout << "Enter Product ID: ";
+        cin >> productId;
+        cin.ignore();
+        cout << "Enter Product Name: ";
+        getline(cin, productName);
+        cout << "Enter Price per unit: ";
+        cin >> price;
+        cout << "Enter monthly sales for 12 months: ";
+        totalQuantity = 0;
+        for (int i = 0; i < 12; i++) {
+            cin >> monthlySales[i];
+            totalQuantity += monthlySales[i];
+        }
+        totalBill = totalQuantity * price;
     }
-    
-    Student(string n, int a, string addr, int roll, float m) 
-        : Person(n, a, addr) {
-        rollNumber = roll;
-        marks = m;
-    }
-    
-    void displayStudent() {
-        displayPerson();
-        cout << "Roll Number: " << rollNumber << endl;
-        cout << "Marks: " << marks << endl;
-    }
-};
 
-// Multilevel Inheritance - Vehicle -> Car -> ElectricCar
-class Vehicle {
-protected:
-    string brand;
-    string model;
-    int year;
+    void displayDetails() {
+        cout << "\nProduct ID: " << productId << endl;
+        cout << "Product Name: " << productName << endl;
+        cout << "Price: " << price << endl;
+        cout << "Total Quantity Sold: " << totalQuantity << endl;
+        cout << "Total Bill: " << totalBill << endl;
+    }
 
-public:
-    Vehicle() {
-        brand = "Unknown";
-        model = "Unknown";
-        year = 0;
-    }
-    
-    Vehicle(string b, string m, int y) {
-        brand = b;
-        model = m;
-        year = y;
-    }
-    
-    void displayVehicle() {
-        cout << "Brand: " << brand << endl;
-        cout << "Model: " << model << endl;
-        cout << "Year: " << year << endl;
-    }
-};
-
-class Car : public Vehicle {
-protected:
-    int numberOfDoors;
-    string fuelType;
-
-public:
-    Car() : Vehicle() {
-        numberOfDoors = 4;
-        fuelType = "Petrol";
-    }
-    
-    Car(string b, string m, int y, int doors, string fuel) 
-        : Vehicle(b, m, y) {
-        numberOfDoors = doors;
-        fuelType = fuel;
-    }
-    
-    void displayCar() {
-        displayVehicle();
-        cout << "Number of Doors: " << numberOfDoors << endl;
-        cout << "Fuel Type: " << fuelType << endl;
-    }
-};
-
-class ElectricCar : public Car {
-private:
-    int batteryCapacity; // in kWh
-    int range; // in km
-
-public:
-    ElectricCar() : Car() {
-        batteryCapacity = 0;
-        range = 0;
-    }
-    
-    ElectricCar(string b, string m, int y, int doors, string fuel, 
-                int battery, int r) 
-        : Car(b, m, y, doors, fuel) {
-        batteryCapacity = battery;
-        range = r;
-    }
-    
-    void displayElectricCar() {
-        displayCar();
-        cout << "Battery Capacity: " << batteryCapacity << " kWh" << endl;
-        cout << "Range: " << range << " km" << endl;
+    float getTotalBill() {
+        return totalBill;
     }
 };
 
 int main() {
-    cout << "===== Single Inheritance - Student =====" << endl;
-    Student s("John Doe", 20, "123 Main Street", 101, 85.5);
-    s.displayStudent();
+    int n;
+    cout << "Enter number of products: ";
+    cin >> n;
     
-    cout << "\n===== Multilevel Inheritance - Electric Car =====" << endl;
-    ElectricCar tesla("Tesla", "Model S", 2023, 4, "Electric", 100, 650);
-    tesla.displayElectricCar();
+    Product products[100];
+    float grandTotal = 0;
     
+    for (int i = 0; i < n; i++) {
+        cout << "\n--- Product " << (i+1) << " Details ---" << endl;
+        products[i].acceptDetails();
+        grandTotal += products[i].getTotalBill();
+    }
+    
+    cout << "\n----- All Products Details -----" << endl;
+    for (int i = 0; i < n; i++) {
+        products[i].displayDetails();
+    }
+    
+    cout << "\nGrand Total Bill: " << grandTotal << endl;
     return 0;
 }
